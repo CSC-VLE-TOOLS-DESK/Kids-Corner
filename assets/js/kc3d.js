@@ -1,10 +1,26 @@
-/* Kids Corner v3.9: Candy 3D helper (same ideas as SevaSphere candy3d.js).
+/* Kids Corner v3.9/v3.10: Candy 3D helper (same ideas as SevaSphere candy3d.js).
    1. Click ripple on every button.
    2. Cards tilt toward the mouse (CSS reads --rx and --ry from assets/css/kc3d.css).
    Works for cards that are drawn later by other scripts, because it listens on the document. */
 (function () {
   'use strict';
   if (window.__kc3d) return; window.__kc3d = 1;
+  /* ---------- 0. mark the menu link of the page you are on ---------- */
+  function markCurrent() {
+    try {
+      var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var links = document.querySelectorAll('.top nav a');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.host !== location.host) continue;
+        var page = (a.pathname.split('/').pop() || 'index.html').toLowerCase();
+        var hash = a.hash;
+        if (page === here && (!hash || hash === '#home')) { a.setAttribute('aria-current', 'page'); break; }
+      }
+    } catch (e) { }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markCurrent); else markCurrent();
+
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (calm) return;
 

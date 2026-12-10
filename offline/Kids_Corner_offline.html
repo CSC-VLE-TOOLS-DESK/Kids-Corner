@@ -457,6 +457,67 @@ body .golu-fab:active{scale:.93}
   body .card,body .kc-card,body .mc,body .promo{transform:none}
   .cd-ring{display:none}
 }
+
+/* ================= 6. HEADER: colourful 3D buttons (v3.10) =================
+   Each menu link gets its own candy colour. Theme, Back, Chat with Us and SevaSphere get theirs.
+   Colours come from --hc (face) and --he (edge) so they are easy to change. */
+body .top{gap:10px}
+body .top nav{gap:6px;flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:12px}
+body .top nav a,body .top .kc-tb,body .top .kc-back,body .top .btn{
+  --hc:#7c3aed;--he:#4c1d95;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  color:#fff;font-weight:800;border:0;border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 68%,#fff),var(--hc));
+  box-shadow:0 4px 0 var(--he),0 9px 12px -6px color-mix(in srgb,var(--he) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+  text-shadow:0 1px 0 rgba(0,0,0,.28);
+  transition:transform .16s var(--k3-lift),box-shadow .16s,filter .16s;
+}
+body .top nav a{padding:7px 11px;font-size:.9rem}
+/* gloss */
+body .top nav a::after,body .top .kc-tb::after,body .top .kc-back::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 52%,rgba(0,0,0,.1));
+}
+/* one colour per menu link (by position) */
+body .top nav a:nth-child(8n+1){--hc:#ef4444;--he:#b91c1c}
+body .top nav a:nth-child(8n+2){--hc:#f97316;--he:#c2410c}
+body .top nav a:nth-child(8n+3){--hc:#facc15;--he:#a16207;color:#3b2a00;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+body .top nav a:nth-child(8n+4){--hc:#22c55e;--he:#15803d}
+body .top nav a:nth-child(8n+5){--hc:#06b6d4;--he:#0e7490}
+body .top nav a:nth-child(8n+6){--hc:#3b82f6;--he:#1d4ed8}
+body .top nav a:nth-child(8n+7){--hc:#8b5cf6;--he:#6d28d9}
+body .top nav a:nth-child(8n+8){--hc:#ec4899;--he:#be185d}
+/* other header buttons */
+body .top .kc-tb{--hc:#a855f7;--he:#5b21b6;padding:8px 14px}
+body .top .kc-back{--hc:#3b82f6;--he:#1e3a8a;padding:9px 18px}
+body .top .btn.g{--hc:#10b981;--he:#065f46;color:#fff;padding:8px 16px;font-size:.98rem}
+body .top .btn.y{--hc:#fbbf24;--he:#b45309;color:#3b2400;text-shadow:0 1px 0 rgba(255,255,255,.45);padding:9px 20px;font-size:1rem}
+body .top .btn.g::after,body .top .btn.y::after{border-radius:inherit}
+body .top .seva-btn{display:none}
+@media (max-width:1100px){body .top .seva-btn{display:inline-flex;margin-left:auto}}
+
+@media (hover:hover){
+  body .top nav a:hover,body .top .kc-tb:hover,body .top .kc-back:hover,body .top .btn:hover{
+    transform:translateY(-4px);color:inherit;
+    filter:saturate(1.15) brightness(1.06);
+    box-shadow:0 8px 0 var(--he),0 16px 16px -8px color-mix(in srgb,var(--he) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  body .top nav a:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 68%,#fff),var(--hc))}
+  body .top nav a:nth-child(8n+3):hover{color:#3b2a00}
+  body .top nav a:not(:nth-child(8n+3)):hover,body .top .kc-tb:hover,body .top .kc-back:hover,body .top .btn.g:hover{color:#fff}
+  body .top .btn.y:hover{color:#3b2400}
+}
+body .top nav a:active,body .top .kc-tb:active,body .top .kc-back:active,body .top .btn:active{
+  transform:translateY(3px);filter:none;
+  box-shadow:0 1px 0 var(--he),inset 0 3px 6px rgba(0,0,0,.25);
+}
+/* the page you are on: pressed in, with a white ring */
+body .top nav a[aria-current="page"]{transform:translateY(2px);box-shadow:0 2px 0 var(--he),0 0 0 3px #fff,0 0 0 6px var(--hc),inset 0 2px 5px rgba(0,0,0,.2)}
+@media (hover:hover){body .top nav a[aria-current="page"]:hover{transform:translateY(-1px)}}
+body .top nav a:focus-visible,body .top .kc-tb:focus-visible,body .top .kc-back:focus-visible{outline:3px solid #ffc928;outline-offset:3px}
+@media (max-width:520px){body .top .kc-tb,body .top .kc-back{padding:8px 14px}body .top .btn.g,body .top .btn.y{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){body .top nav a,body .top .kc-tb,body .top .kc-back,body .top .btn{transition:none!important}body .top nav a:hover,body .top .kc-tb:hover,body .top .kc-back:hover,body .top .btn:hover{transform:none!important}}
+@media print{body .top nav a,body .top .kc-tb,body .top .btn{box-shadow:none!important;transform:none!important}}
 </style>
 </head>
 <body class="kids-page">
@@ -1551,13 +1612,29 @@ var IMGDATA = {"rishi":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCA
 })();
 </script>
 <script id="kc3d-js">
-/* Kids Corner v3.9: Candy 3D helper (same ideas as SevaSphere candy3d.js).
+/* Kids Corner v3.9/v3.10: Candy 3D helper (same ideas as SevaSphere candy3d.js).
    1. Click ripple on every button.
    2. Cards tilt toward the mouse (CSS reads --rx and --ry from assets/css/kc3d.css).
    Works for cards that are drawn later by other scripts, because it listens on the document. */
 (function () {
   'use strict';
   if (window.__kc3d) return; window.__kc3d = 1;
+  /* ---------- 0. mark the menu link of the page you are on ---------- */
+  function markCurrent() {
+    try {
+      var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var links = document.querySelectorAll('.top nav a');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.host !== location.host) continue;
+        var page = (a.pathname.split('/').pop() || 'index.html').toLowerCase();
+        var hash = a.hash;
+        if (page === here && (!hash || hash === '#home')) { a.setAttribute('aria-current', 'page'); break; }
+      }
+    } catch (e) { }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markCurrent); else markCurrent();
+
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (calm) return;
 

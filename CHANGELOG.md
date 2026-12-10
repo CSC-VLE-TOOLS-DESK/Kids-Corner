@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.10
+- Colourful 3D header. Each menu link (Home, Subjects, Picture Games, Lessons...) has its own candy colour with gloss, a thick edge, lift on hover and press-down on click. Theme is purple, Back is blue, Chat with Us is green, SevaSphere is yellow. The page you are on is pressed in with a ring. Same header on every page, also on phones. Change colours with --hc (face) and --he (edge) in assets/css/kc3d.css, section 6.
+
+## v3.9
+- Candy 3D buttons everywhere, same feel as SevaSphere. Every button, tab, filter pill, subject tile, quiz answer, table row, Play/Watch button, footer icon, nav link and the Golu helper now lifts with a thicker edge on hover, sinks when pressed, and shows a soft click ripple. Solid buttons get a gloss. Lesson, game and picture cards lift and tilt toward the mouse and their picture pops forward.
+- Touch screens: no sticky hover, the press-down still works. "Reduce motion" in the system settings turns it all off.
+- Files: new assets/css/kc3d.css and assets/js/kc3d.js, linked at the end of the head in every page (index, category, lesson, tables, tables-quiz, story-chat, games, about, contact, disclaimer, 404). Also built into offline/Kids_Corner_offline.html.
+
 ## v3.8
 - Classroom mode for every lesson ("🏫 Join the class" on each lesson, a "🏫 Class" card for every lesson, and a Classroom category). A blackboard shows the letter, Kiki and Miki welcome the class and the boy and girl sit at their desks. The voice says "Please read the letter on the board". Say it (microphone) or Tap it. Right: Good, Well done, Shabash, Accha and the next letter comes on the board. Wrong: Try again, Phir se koshish karen; after 3 tries the answer is told. Hint button, Skip, streak, progress and stars. Silent class mode (no sound) uses tapping. Files: assets/js/classroom.js.
 
