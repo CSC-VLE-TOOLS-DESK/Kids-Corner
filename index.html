@@ -1,4 +1,4 @@
-c<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://csc-vle-tools-desk.github.io/Kids-Corner/"><link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Kids Corner by SevaSphere: fun games and easy lessons for KG to Class 5.">
@@ -10,7 +10,23 @@ c<!DOCTYPE html>
 <script src="assets/js/shell.js"></script>
 <link rel="stylesheet" href="assets/css/themes.css">
 </head>
-<body><div class="wrap">
+<body>
+<style id="ssnav-css">
+#ssbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(100deg,#1d4ed8,#6d28d9);font:800 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#ssbar a,#ssbar button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:9px 14px;color:#fff;text-decoration:none;cursor:pointer;font:inherit;background:linear-gradient(160deg,#60a5fa,#2563eb);box-shadow:0 3px 0 #1e3a8a,0 6px 12px rgba(0,0,0,.25);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+#ssbar a.h{background:linear-gradient(160deg,#fbbf24,#f97316);box-shadow:0 3px 0 #9a3412,0 6px 12px rgba(0,0,0,.25)}
+#ssbar small{color:#e0e7ff;font-weight:700;margin-left:auto}
+#ssfab{position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:8px}
+#ssfab a,#ssfab button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;text-decoration:none;background:linear-gradient(160deg,#60a5fa,#2563eb);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ssfab a{background:linear-gradient(160deg,#fbbf24,#f97316)}
+#ssbar a:hover,#ssbar button:hover,#ssfab a:hover,#ssfab button:hover{filter:brightness(1.1)}
+@media(max-width:520px){#ssbar small{display:none}#ssbar a,#ssbar button{padding:9px 11px}}@media print{#ssbar,#ssfab{display:none}}
+</style>
+<div id="ssbar"><button type="button" id="ssBack" aria-label="Go back">&#8592; Back</button><a class="h" href="https://csc-vle-tools-desk.github.io/SevaSphere/" aria-label="SevaSphere Home">&#127968; SevaSphere Home</a><small>Kids Corner by SevaSphere</small></div>
+<div id="ssfab"><button type="button" id="ssBack2" aria-label="Go back">&#8592;</button><a href="https://csc-vle-tools-desk.github.io/SevaSphere/" aria-label="SevaSphere Home">&#127968;</a></div>
+<script>(function(){var HOME='https://csc-vle-tools-desk.github.io/SevaSphere/';function back(){var ok=false;try{ok=!!document.referrer&&history.length>1}catch(e){}if(ok)history.back();else location.href=HOME}
+['ssBack','ssBack2'].forEach(function(i){var b=document.getElementById(i);if(b)b.onclick=back})})();</script>
+<div class="wrap">
 <header class="top">
  <a class="logo" href="#home"><img src="assets/img/logo.webp" alt="">Kids Corner</a>
  <nav><a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#picgames">Picture Games</a><a href="#browse">Lessons</a><a href="#how">How it works</a><a href="#parents">Parents</a><a href="about.html">About</a><a href="https://csc-vle-tools-desk.github.io/SevaSphere/" rel="noopener">SevaSphere</a></nav>
