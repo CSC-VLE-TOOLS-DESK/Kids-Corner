@@ -1,0 +1,144 @@
+/* Kids Corner v3.9: Candy 3D on EVERY button, tab, tile and card. Same feel as SevaSphere (candy3d.css):
+   - hover: the button lifts and its edge grows
+   - press: it sinks down onto its edge
+   - gloss: a soft shine on solid buttons
+   - cards: lift and tilt with the mouse (kc3d.js sets --rx and --ry)
+   - click ripple (kc3d.js)
+   Load this file LAST, after style.css and the page's other stylesheets.
+   It only adds depth (transform, shadow, gloss), so every button keeps its own colour. */
+
+:root{
+  --k3-lift:cubic-bezier(.3,1.5,.5,1);
+  --k3-edge:rgba(40,20,90,.34);
+  --k3-soft:rgba(40,20,90,.26);
+}
+:root[data-theme]{--k3-edge:rgba(0,0,0,.42);--k3-soft:rgba(0,0,0,.34)}
+:root[data-theme="light"]{--k3-edge:rgba(40,20,90,.34);--k3-soft:rgba(40,20,90,.26)}
+
+/* ================= 1. BUTTONS (lift, edge, press) ================= */
+body .btn,body .seva-btn,body .play,body .sa,body .soc a,body .cm .bk,body .kc-tb,body .kc-back,
+body .kc-tab,body .tab,body .tabs2 button,body .tb button,body .ctl button,body .cm .fl button,
+body .sj,body .opt,body .rw,body .kc-tm button,body .mic,body .say,body .snd,body .xrp,body .pk,body .ask,
+body .kb,body .kb-say,body .kc-lbtn,body .kc-start,body .kc-mini,body .kl-nav,body .sa-more,body .ks-back,
+body #ssbar a,body #ssbar button,body #ssnav a,body #ssnav button,body #ssfab a,body #ssfab button,
+body nav a{
+  transition:transform .16s var(--k3-lift),box-shadow .16s,filter .16s,background-color .16s,border-color .16s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* flat buttons get an edge so there is something to press into */
+body .opt{box-shadow:0 5px 0 var(--line,#ded4fb)}
+body .opt.ok{box-shadow:0 5px 0 #15803d}
+body .opt.no{box-shadow:0 5px 0 #b91c1c}
+body .rw{box-shadow:0 4px 0 rgba(0,0,0,.09)}
+body .cm .fl button{box-shadow:0 3px 0 var(--line,#ded4fb)}
+body .cm .fl button[aria-pressed=true]{box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+body .tab{box-shadow:0 3px 0 transparent}
+body .tb button[aria-pressed=true]{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+body .tabs2 button[aria-selected=true]{box-shadow:0 4px 0 color-mix(in srgb,var(--c,#22a559) 55%,#000)}
+body .snd{box-shadow:0 3px 0 rgba(0,0,0,.14)}
+
+/* gloss on solid coloured buttons (it does not change their colours) */
+body .btn,body .play,body .sa,body .soc a,body .mic,body .say,body .xrp,body .ask,body .tabs2 button[aria-selected=true],
+body .tab[aria-selected=true],body .kc-tab[aria-pressed=true]{position:relative}
+body .btn::after,body .play::after,body .sa::after,body .soc a::after,body .mic::after,body .say::after,body .xrp::after,
+body .ask::after,body .tabs2 button[aria-selected=true]::after,body .tab[aria-selected=true]::after,
+body .kc-tab[aria-pressed=true]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%,rgba(0,0,0,.09));
+}
+
+/* hover: lift, thicker edge (hard drop shadow), soft ground shadow. Only on devices that really hover. */
+@media (hover:hover){
+  body .btn:hover,body .seva-btn:hover,body .play:hover,body .sa:hover,body .soc a:hover,body .cm .bk:hover,body .kc-tb:hover,body .kc-back:hover,
+  body .kc-tab:hover,body .tab:hover,body .tabs2 button:hover,body .tb button:hover,body .ctl button:hover,body .cm .fl button:hover,
+  body .sj:hover,body .opt:hover:not(:disabled),body .rw:hover,body .kc-tm button:hover,body .mic:hover,body .say:hover,body .snd:hover,
+  body .xrp:hover,body .pk:hover,body .ask:hover,body .kb:hover,body .kb-say:hover,body .kc-lbtn:hover,body .kc-start:hover,
+  body .kc-mini:hover,body .kl-nav:hover,body .sa-more:hover,body .ks-back:hover,
+  body #ssbar a:hover,body #ssbar button:hover,body #ssnav a:hover,body #ssnav button:hover,body #ssfab a:hover,body #ssfab button:hover{
+    transform:translateY(-3px);
+    filter:saturate(1.1) brightness(1.04) drop-shadow(0 3px 0 var(--k3-edge)) drop-shadow(0 9px 8px var(--k3-soft));
+  }
+  body .rw:hover{transform:translateY(-3px) scale(1.02)}
+  body .kc-tm button:hover{transform:translateX(4px)}
+  body .cm .bk:hover{transform:translate(-4px,-2px)}
+  body .tb button:not([aria-pressed=true]):hover{background:rgba(124,77,255,.14)}
+  body nav a:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+  body .sj:hover{transform:translateY(-5px)}
+  body .sj:hover i{transform:translateY(-3px) rotate(-8deg) scale(1.1)}
+  body .logo:hover img{transform:rotate(-6deg) scale(1.07)}
+}
+body .sj i,body .logo img{transition:transform .25s var(--k3-lift)}
+
+/* press: sink onto the edge */
+body .btn:active,body .seva-btn:active,body .play:active,body .sa:active,body .soc a:active,body .cm .bk:active,body .kc-tb:active,body .kc-back:active,
+body .kc-tab:active,body .tab:active,body .tabs2 button:active,body .tb button:active,body .ctl button:active,body .cm .fl button:active,
+body .sj:active,body .opt:active:not(:disabled),body .rw:active,body .kc-tm button:active,body .mic:active,body .say:active,body .snd:active,
+body .xrp:active,body .pk:active,body .ask:active,body .kb:active,body .kb-say:active,body .kc-lbtn:active,body .kc-start:active,
+body .kc-mini:active,body .kl-nav:active,body .sa-more:active,body .ks-back:active,
+body #ssbar a:active,body #ssbar button:active,body #ssnav a:active,body #ssnav button:active,body #ssfab a:active,body #ssfab button:active{
+  transform:translateY(3px);filter:none;
+}
+body .rw:active{transform:translateY(3px) scale(.99)}
+/* quiz answer cards (quizfx.js) keep their own lift and tilt on hover; this adds the press */
+body .qo.kfx .opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--line,#e6e0f5);filter:none}
+body nav a:active{transform:translateY(2px);box-shadow:none}
+
+body .btn:focus-visible,body .play:focus-visible,body .kc-tab:focus-visible,body .tab:focus-visible,body .opt:focus-visible,
+body .sj:focus-visible,body .rw:focus-visible{outline:3px solid #ffc928;outline-offset:3px}
+
+/* disabled buttons stay flat */
+body .btn:disabled,body .opt:disabled,body .tab:disabled,body button:disabled{transform:none!important;filter:none!important}
+
+/* ================= 2. CARDS (lift + mouse tilt) ================= */
+body .card,body .kc-card,body .mc,body .promo{
+  transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .18s ease-out,box-shadow .2s,filter .2s;
+}
+@media (hover:hover){
+  body .card:hover,body .kc-card:hover,body .mc:hover,body .promo:hover{
+    --ty:-6px;
+    transform:perspective(900px) translateY(var(--ty)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    filter:drop-shadow(0 4px 0 var(--k3-edge)) drop-shadow(0 16px 14px var(--k3-soft));
+    will-change:transform;
+  }
+  body .mc:hover{--ty:-4px}
+  body .promo:hover{--ty:-3px}
+  /* picture inside a card pops forward */
+  body .card:hover .art img.artimg,body .mc:hover .mart img{transform:scale(1.12) rotate(-5deg)}
+  body .card:hover .art .pl{transform:translateY(-3px) scale(1.12)}
+  body .kc-card:hover .kc-foot em{transform:translateY(-2px) scale(1.06)}
+  body .kc-card:hover .kc-stars i.on{transform:scale(1.15)}
+  body .mc:hover .mb em{transform:translateY(-2px) scale(1.06)}
+}
+body .card:active,body .kc-card:active,body .mc:active,body .promo:active{--ty:3px;filter:none}
+body .art img.artimg,body .mart img,body .card .art .pl,body .kc-foot em,body .kc-stars i,body .mb em{transition:transform .25s var(--k3-lift)}
+body .kc-card:active{box-shadow:0 3px 0 var(--b),0 6px 10px rgba(40,20,90,.2)}
+
+/* sidebar buttons and category tiles already tilt (tilt3d.css, cats.css): keep it, just add the press */
+body .cls:active{transform:translateZ(8px) scale(.97)!important}
+body .catt:active{transform:translateY(3px) scale(.98)!important}
+
+/* ================= 3. Golu helper (it already floats, so use the separate scale property) ================= */
+@media (hover:hover){body .golu-fab:hover{scale:1.1;filter:drop-shadow(0 4px 0 var(--k3-edge))}}
+body .golu-fab{transition:scale .16s var(--k3-lift),filter .16s}
+body .golu-fab:active{scale:.93}
+
+/* ================= 4. Click ripple (added by kc3d.js) ================= */
+.cd-rip{overflow:hidden!important}
+.cd-ring{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.6);transform:scale(0);animation:cd-ring .6s ease-out forwards;z-index:1}
+.cd-ring.lt{background:rgba(124,77,255,.22)}
+@keyframes cd-ring{to{transform:scale(1);opacity:0}}
+
+/* ================= 5. Print / calm mode ================= */
+@media print{
+  body .btn,body .play,body .card,body .kc-card,body .mc{transform:none!important;filter:none!important}
+  body .btn::after,body .play::after,body .sa::after,body .soc a::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body .btn,body .play,body .sa,body .soc a,body .kc-tab,body .tab,body .sj,body .opt,body .rw,body .card,body .kc-card,body .mc,body .promo,body nav a,body .golu-fab{transition:none!important}
+  body .btn:hover,body .play:hover,body .sa:hover,body .soc a:hover,body .kc-tab:hover,body .tab:hover,body .sj:hover,body .opt:hover,body .rw:hover,
+  body .card:hover,body .kc-card:hover,body .mc:hover,body .promo:hover,body nav a:hover{transform:none!important;filter:none!important}
+  body .card,body .kc-card,body .mc,body .promo{transform:none}
+  .cd-ring{display:none}
+}
