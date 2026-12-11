@@ -1,3 +1,15 @@
+## v3.12 - Phonics side by side, one lady voice
+- A to Z Phonics (Class and flash cards): the big letter is on the left, the big picture and the word are on the right (Apple with a yellow A). Same for the Hindi letters.
+- A lady (female) voice reads Tables, Tables Quiz, Lessons and the Class. If the computer has only a male voice the pitch is raised so it sounds like a lady teacher.
+
+## v3.11 - Every card has a picture icon
+- Class cards KG, UKG, Class 3, 4, 5 now have pictures (penguin for KG, your UKG and Class 3 pictures; Class 4 and 5 made from the Class 3 picture with a new number).
+- Subject cards: Maths, English, Hindi have candy picture badges; EVS = flower pot, GK = flag, Art = colour wheel.
+- Category tiles (Picture Games, Classroom, Quiz Games, Lessons, Tables, Stories) have pictures instead of emoji.
+- Lesson / quiz / class cards redesigned: coloured top with a floating picture, class tag with its picture, kind badge (lesson, game, class) as a picture, chips, bigger Watch / Play button.
+- Every lesson has its own picture. 29 animal cut-outs (an-*.webp) are in assets/kids for animal lessons and games.
+- Steps (Watch, Play, Practice, Win stars) and the parents box use pictures.
+
 # Changelog
 
 ## v3.10

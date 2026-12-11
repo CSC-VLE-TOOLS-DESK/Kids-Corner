@@ -19,7 +19,7 @@ var snd=true;try{snd=localStorage.getItem("kc_snd")!=="0"}catch(e){}
 function rnd(n){return Math.floor(Math.random()*n)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 function src(t){return "assets/kids/"+TH[t].img+".png"}
-function say(txt,queue){if(!snd||!window.speechSynthesis)return;try{if(!queue)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function say(txt,queue){if(!snd||!window.speechSynthesis)return;if(window.KCVoice)KCVoice.say(txt,{queue:queue,rate:.95});else try{if(!queue)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="en-IN";u.rate=.95;u.pitch=1.4;speechSynthesis.speak(u)}catch(e){}}
 function eq(m,t){return ORDER==="mt"?[m,t]:[t,m]}
 function words(m,t){var e=eq(m,t);return e[0]+" times "+e[1]+" is "+m*t}
 

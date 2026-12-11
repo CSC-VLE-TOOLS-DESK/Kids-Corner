@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/kc3d.css">
 <script src="assets/js/kc3d.js" defer></script>
+<style>.fc.pairfc{min-height:0;padding:clamp(10px,3vw,22px)}.pairc{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(8px,3vw,28px);width:100%}.pairc .pl{font-weight:900;font-size:clamp(6rem,24vw,13rem);line-height:1;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18)}.pairc .pr{display:flex;flex-direction:column;align-items:center;gap:4px;border-left:4px dashed rgba(255,255,255,.4);padding-left:clamp(8px,3vw,26px)}.pairc .pr img{height:clamp(120px,26vw,230px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(0,0,0,.25))}.pairc .pr .kfx-e{font-size:clamp(5.5rem,18vw,10rem);line-height:1.05}.pairc .pw{font-weight:900;font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.05;color:#fff}.pairc .pw b{color:#ffd54a;font-size:1.12em}.pairc.hop .pr{animation:pcpop .5s}@keyframes pcpop{40%{transform:scale(1.08)}}</style>
 </head>
 <body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="assets/img/logo.webp" alt="">Kids Corner</a>
@@ -16,7 +17,7 @@
 <main class="pg"><div class="lv"><a class="back" href="index.html#browse">← All lessons</a>
 <div class="panel" id="app"><h1>Loading…</h1></div>
 <noscript><div class="panel">Kids Corner needs JavaScript. Please turn it on in your browser.</div></noscript></div>
-<script src="assets/js/data.js"></script><script src="assets/js/quizfx.js"></script><script src="assets/js/classroom.js"></script>
+<script src="assets/js/data.js"></script><script src="assets/js/kcvoice.js"></script><script src="assets/js/quizfx.js"></script><script src="assets/js/classroom.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},app=$("app");
@@ -24,7 +25,7 @@ var P=new URLSearchParams(location.search),id=P.get("id"),L=null;
 LESSONS.forEach(function(x){if(x.id===id)L=x});
 function rnd(n){return Math.floor(Math.random()*n)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
-function say(t,lg){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=lg||"en-IN";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function say(t,lg){KCVoice.say(t,{lang:/^hi/i.test(lg||"")?"hi":"en",rate:.85})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function store(k,v){try{var s=JSON.parse(localStorage.getItem("kc_lessons")||"{}");if(v===undefined)return s[k]||0;if(v>(s[k]||0)){s[k]=v;localStorage.setItem("kc_lessons",JSON.stringify(s))}}catch(e){return 0}}
 function opts(ans,pool){var o=[ans];shuf(pool).forEach(function(x){if(o.length<4&&o.indexOf(x)<0)o.push(x)});return o}
@@ -50,15 +51,15 @@ function stars(n){var r="";for(var i=1;i<=3;i++)r+='<span style="color:'+(i<=n?'
 function lesson(){
  var i=0,c=L.cards,flip=false;
  function show(){
-  var k=c[i];
+  var k=c[i],pic=KCFX.pic(k[1],c)||(k[2]?'<span class="kfx-e">'+k[2]+'</span>':''),pair=(/^[A-Za-z]$/.test(k[0])||(lg==="hi-IN"&&String(k[0]).length<=2))&&pic;
   app.innerHTML='<h1>'+L.e+' '+esc(L.t)+'</h1><p>'+esc(L.d)+' · Best score: <b>'+stars(store(L.id))+'</b></p>'+
-  '<div class="qh"><span>Card '+(i+1)+' of '+c.length+'</span><span>Tap the card to flip</span></div>'+
-  '<div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card">'+(flip?
+  '<div class="qh"><span>Card '+(i+1)+' of '+c.length+'</span><span>'+(pair?'Tap the card to hear it':'Tap the card to flip')+'</span></div>'+
+  '<div class="fc'+(pair?' pairfc':'')+'" id="fc" role="button" tabindex="0" aria-label="'+(pair?'Hear this card':'Flip card')+'">'+(pair?'<div class="pairc"><div class="pl">'+esc(k[0])+'</div><div class="pr">'+pic+'<div class="pw">'+(String(k[1]).charAt(0).toLowerCase()===String(k[0]).charAt(0).toLowerCase()?'<b>'+esc(String(k[1]).charAt(0))+'</b>'+esc(String(k[1]).slice(1)):esc(k[1]))+'</div></div></div>':flip?
     '<div><div class="sm">'+esc(k[0])+'</div><div class="big" style="font-size:clamp(1.8rem,6vw,3rem)">'+esc(k[1])+'</div>'+((KCFX.pic(k[1],c)||k[2])?'<div class="em">'+(KCFX.pic(k[1],c)||k[2])+'</div>':'')+'</div>':
     '<div><div class="big">'+esc(k[0])+'</div>'+(k[2]&&!/^\d|^[A-Za-z]$/.test(k[0])?'':'')+'<div class="sm">Tap to see more</div></div>')+'</div>'+
   '<div class="nv"><button class="btn" id="pv"'+(i?'':' disabled')+'>◀ Back</button><button class="btn" id="rd">🔊 Read aloud</button><button class="btn" id="nx"'+(i<c.length-1?'':' disabled')+'>Next ▶</button></div>'+
   '<p style="text-align:center;margin-top:18px"><button class="btn y" id="pl">🎮 Play the quiz</button> <button class="btn" id="kc" style="background:#1f4d3a;color:#fff">🏫 Join the class</button></p>';
-  $("fc").onclick=function(){flip=!flip;show();if(flip)say(k[0]+". "+k[1],lg)};
+  $("fc").onclick=function(){if(pair){say(k[0]+". "+k[1],lg);var pr=document.querySelector(".pairc");if(pr){pr.classList.remove("hop");void pr.offsetWidth;pr.classList.add("hop")}return}flip=!flip;show();if(flip)say(k[0]+". "+k[1],lg)};
   $("fc").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fc").click()}};
   $("pv").onclick=function(){i--;flip=false;show()};$("nx").onclick=function(){i++;flip=false;show()};
   $("rd").onclick=function(){say(k[0]+". "+k[1],lg)};$("pl").onclick=quiz;$("kc").onclick=function(){KCClass.start(L,app)};
