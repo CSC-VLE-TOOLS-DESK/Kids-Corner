@@ -2,9 +2,9 @@
 var IT=[];
 LESSONS.forEach(function(l){
  IT.push({p:LPIC[l.id],k:"lesson",c:l.c,s:l.s,t:l.t,d:l.d,e:l.e,m:l.m,h:"lesson.html?id="+l.id});
- IT.push({p:LPIC[l.id],k:"game",c:l.c,s:l.s,t:l.t+" Quiz",d:"Play a quick quiz and win stars.",e:"🎮",m:"3 min",h:l.id==="c2-tables"?"tables-quiz.html":"lesson.html?id="+l.id+"&play=1"});
+ IT.push({p:LPIC[l.id],k:"game",c:l.c,s:l.s,t:l.t+" Quiz",d:"10 or more questions. Pick 10, 15, 20 or 30 and win stars.",e:"🎮",m:"3 min",h:l.id==="c2-tables"?"tables-quiz.html":"lesson.html?id="+l.id+"&play=1"});
 });
-LESSONS.forEach(function(l){IT.push({p:LPIC[l.id],k:"class",c:l.c,s:l.s,t:l.t+" – Class",d:"Join Kiki and Miki at the blackboard. Read it aloud and win stars.",e:"🏫",m:"5 min",h:"lesson.html?id="+l.id+"&class=1"})});
+LESSONS.forEach(function(l){IT.push({p:LPIC[l.id],k:"class",c:l.c,s:l.s,t:l.t+" – Class",d:"Join Kiki and Miki at the blackboard. 12 or more boards. Read it aloud and win stars.",e:"🏫",m:"5 min",h:"lesson.html?id="+l.id+"&class=1"})});
 [["kg","KG"],["ukg","UKG"],["c1","Class 1"]].forEach(function(x){
  IT.push({p:"treasure-box",k:"game",c:x[0],s:"gk",t:"Picture Games – "+x[1],d:"38 picture games with sound, English and Hindi. Pick any game.",e:"🖼️",m:"Many",h:"games.html"});
 });

@@ -83,16 +83,24 @@ document.addEventListener("click",function(e){
 pickBar();table();
 
 /* ---------- Catch the Answer (falling answers game) ---------- */
-var G={n:0,sc:0,Q:[],wrong:false,over:false,tm:null,D:8},TOTAL=8;
+var G={n:0,sc:0,Q:[],wrong:false,over:false,tm:null,D:8},TOTAL=10;
+/* v3.13: 10, 15 or 20 questions. Past 10 the questions are also turned round (4 x 3 as well as 3 x 4) so a single table never repeats. */
+(function(){try{var v=+localStorage.getItem("kc_qn")||10;if(v>20)v=20;if(v<10)v=10;if([10,15,20].indexOf(v)<0)v=10;$("gn").value=String(v)}catch(e){}})();
+function qe(q){var e=eq(q.m,q.t);return q.sw?[e[1],e[0]]:e}
+function wordsQ(q){var e=qe(q);return e[0]+" times "+e[1]+" is "+q.m*q.t}
 function makeQ(){
- var seen={},Q=[],g=$("gt").value,t,m,k=0;
- while(Q.length<TOTAL&&k++<200){t=g==="mix"?2+rnd(9):cur;m=1+rnd(10);if(seen[t+"x"+m])continue;seen[t+"x"+m]=1;Q.push({t:t,m:m})}
- return Q}
+ var g=$("gt").value,A=[],B=[],t,m,Q;
+ (g==="mix"?[2,3,4,5,6,7,8,9,10]:[cur]).forEach(function(t){for(m=1;m<=10;m++){A.push({t:t,m:m,sw:0});if(m!==t)B.push({t:t,m:m,sw:1})}});
+ Q=shuf(A).slice(0,TOTAL);
+ if(Q.length<TOTAL)Q=Q.concat(shuf(B).slice(0,TOTAL-Q.length));
+ while(Q.length<TOTAL)Q.push(A[rnd(A.length)]);
+ return shuf(Q)}
 function options(t,m){
  var a=t*m,c=shuf([t*(m+1),t*(m-1),t*(m+2),t*(m-2),a+1,a-1,a+10,a-10,a+t+1]).filter(function(v,i,r){return v>0&&v!==a&&r.indexOf(v)===i}).slice(0,3);
  return shuf([a].concat(c))}
-function bar(){var q=G.Q[G.n];$("gq").textContent=q?eq(q.m,q.t)[0]+" × "+eq(q.m,q.t)[1]+" = ?":"";$("gs").textContent="Question "+Math.min(G.n+1,TOTAL)+" of "+TOTAL+" · ⭐ "+G.sc}
+function bar(){var q=G.Q[G.n];$("gq").textContent=q?qe(q)[0]+" × "+qe(q)[1]+" = ?":"";$("gs").textContent="Question "+Math.min(G.n+1,TOTAL)+" of "+TOTAL+" · ⭐ "+G.sc}
 function startGame(){
+ TOTAL=+$("gn").value||10;try{localStorage.setItem("kc_qn",String(TOTAL))}catch(e){}
  G.Q=makeQ();G.n=0;G.sc=0;G.over=false;G.D=+$("gsp").value;$("gover").hidden=true;$("gfb").textContent="";nextQ()}
 function clearArena(){clearTimeout(G.tm);$("arena").querySelectorAll(".fb").forEach(function(b){b.remove()})}
 function nextQ(){
@@ -102,14 +110,14 @@ function nextQ(){
  G.wrong=false;bar();ar.style.setProperty("--h",(ar.clientHeight+10)+"px");
  opts.forEach(function(v,i){h+='<button class="fb" aria-label="Answer '+v+'" data-v="'+v+'" style="left:'+(lanes[i]*25+1.5)+'%;animation-duration:'+G.D+'s;animation-delay:'+dl[i]+'s"><img src="'+src(q.t)+'" alt=""><b>'+v+'</b></button>'});
  ar.insertAdjacentHTML("beforeend",h);
- say(eq(q.m,q.t)[0]+" times "+eq(q.m,q.t)[1]);
- G.tm=setTimeout(function(){if(G.over)return;$("gfb").textContent="⏰ Time's up! "+words(q.m,q.t);say(words(q.m,q.t));G.n++;setTimeout(nextQ,1600)},(G.D+2.4)*1000)}
+ say(qe(q)[0]+" times "+qe(q)[1]);
+ G.tm=setTimeout(function(){if(G.over)return;$("gfb").textContent="⏰ Time's up! "+wordsQ(q);say(wordsQ(q));G.n++;setTimeout(nextQ,1600)},(G.D+2.4)*1000)}
 $("arena").addEventListener("click",function(e){
  var b=e.target.closest(".fb");if(!b||b.classList.contains("no")||b.classList.contains("ok")||G.over)return;
  var q=G.Q[G.n];if(!q)return;
  if(+b.dataset.v===q.m*q.t){
   clearTimeout(G.tm);b.classList.add("ok");if(!G.wrong)G.sc++;
-  $("gfb").textContent=G.wrong?"✅ Correct!":"🎉 Great job!";say(words(q.m,q.t));bar();
+  $("gfb").textContent=G.wrong?"✅ Correct!":"🎉 Great job!";say(wordsQ(q));bar();
   document.querySelectorAll(".fb").forEach(function(x){if(x!==b)x.style.visibility="hidden"});
   G.n++;G.tm=setTimeout(nextQ,1500)}
  else{G.wrong=true;b.classList.add("no");$("gfb").textContent="Oops! Try another one.";say("Try again")}
@@ -125,4 +133,5 @@ function finish(){
 $("gover").addEventListener("click",function(e){if(e.target.id==="gstart"||e.target.id==="gagain")startGame()});
 $("gt").addEventListener("change",function(){if(!G.over&&G.Q.length)startGame()});
 $("gsp").addEventListener("change",function(){if(!G.over&&G.Q.length)startGame()});
+$("gn").addEventListener("change",function(){if(!G.over&&G.Q.length)startGame()});
 })();

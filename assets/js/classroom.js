@@ -25,7 +25,7 @@ var css=document.createElement("style");css.textContent=
 ".kr-end{text-align:center}.kr-end .st{font-size:3rem}@media(max-width:640px){.kr-stage{grid-template-columns:repeat(4,1fr)}.kr-ch .fg{height:84px}.kr-ch svg,.kr-ch img{height:78px}.kr-board{border-width:9px}}";
 document.head.appendChild(css);
 function start(L,app){
- var cards=L.cards.slice(0,26),hi=L.lg==="hi-IN",lang=hi?"hi":"en",i=0,sc=0,tries=0,res=[],sound=KCFX.isOn(),mode=(SR?"say":"tap"),tok=0,rec=null,locked=true,streak=0;
+ var cards=(window.KCQuiz?KCQuiz.deck(L,12):L.cards.slice(0,26)),hi=L.lg==="hi-IN",lang=hi?"hi":"en",i=0,sc=0,tries=0,res=[],sound=KCFX.isOn(),mode=(SR?"say":"tap"),tok=0,rec=null,locked=true,streak=0;
  function $(x){return document.getElementById(x)}
  function T(en,h){return hi?h:en}
  app.innerHTML='<div class="kc-room"><h1>🏫 '+esc(L.t)+' – Class</h1>'+

@@ -67,7 +67,7 @@
 .snd{position:absolute;right:16px;top:14px;font:inherit;border:0;border-radius:999px;background:var(--bg,#f4f1fb);padding:6px 12px;font-weight:800;cursor:pointer}
 @media (max-width:860px){.tq{grid-template-columns:1fr}.tq .side{position:static}.tq #tl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tq .cls{margin:0!important}.tq .cls small{display:none}.tabs2{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><script src="assets/js/shell.js"></script>
+.qn{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:16px 0 4px;font-weight:800}.qn span{margin-right:2px}.qn button{font:inherit;font-weight:800;border:3px solid var(--line,#e6e0f5);background:var(--card,#fff);color:var(--ink,#1d1340);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:0 4px 0 var(--line,#e6e0f5);transition:transform .16s cubic-bezier(.3,1.5,.5,1)}.qn button:hover{transform:translateY(-3px)}.qn button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line,#e6e0f5)}.qn button[aria-pressed=true]{background:#7c4dff;border-color:#7c4dff;color:#fff;box-shadow:0 4px 0 #4c1d95}</style><script src="assets/js/shell.js"></script>
 <link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/kc3d.css">
 <script src="assets/js/kc3d.js" defer></script>
@@ -132,34 +132,47 @@ function view(){theme();$("ttl").textContent=mixed?"Mixed Tables 2 to 10":"Table
  $("sub").textContent=mode==="learn"?"Tap any line to hear it.":"Listen to the girl, then tap the right answer.";
  if(mode==="learn")learn();else quiz()}
 function learn(){var ts=mixed?TB:[cur],h='<div class="chart">';
- if(mixed){h='<div class="chart" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">'+TB.map(function(t,i){return '<button class="rw" style="--c:'+COL[i]+'" data-go="'+t+'"><img src="assets/kids/'+PIC[i]+'.png" alt="" width="40" height="40"><span>Table of <b>'+t+'</b></span></button>'}).join("")+'</div>';$("vw").innerHTML=h+'<div class="nv"><button class="btn y" id="go">🎮 Play the mixed quiz</button></div>';
+ if(mixed){h='<div class="chart" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">'+TB.map(function(t,i){return '<button class="rw" style="--c:'+COL[i]+'" data-go="'+t+'"><img src="assets/kids/'+PIC[i]+'.png" alt="" width="40" height="40"><span>Table of <b>'+t+'</b></span></button>'}).join("")+'</div>';$("vw").innerHTML=h+qnBar()+'<div class="nv"><button class="btn y" id="go">🎮 Play the mixed quiz</button></div>';
   $("vw").onclick=function(e){var b=e.target.closest("[data-go]");if(b){mixed=false;cur=+b.dataset.go;side();view()}};$("go").onclick=function(){setMode("quiz")};return}
  var t=cur,i=TB.indexOf(t),p='<img src="assets/kids/'+PIC[i]+'.png" alt="">';
  for(var m=1;m<=10;m++){var pics="";for(var k=0;k<m;k++)pics+=p;h+='<button class="rw" data-m="'+m+'"><b>'+t+'</b>×<b>'+m+'</b>=<b style="color:var(--ink)">'+t*m+'</b><span class="pics">'+pics+'</span></button>'}
- $("vw").innerHTML=h+'</div><div class="nv"><button class="btn" id="rd">🔊 Read the whole table</button><button class="btn y" id="go">🎮 Play the quiz</button></div>';
+ $("vw").innerHTML=h+'</div>'+qnBar()+'<div class="nv"><button class="btn" id="rd">🔊 Read the whole table</button><button class="btn y" id="go">🎮 Play the quiz</button></div>';
  $("vw").onclick=function(e){var b=e.target.closest(".rw");if(b){var m=+b.dataset.m;speak(say(t,m)+" "+t*m)}};
  $("rd").onclick=function(){if(!on||!window.speechSynthesis)return;var s="";for(var m=1;m<=10;m++)s+=say(t,m)+" "+t*m+". ";speak(s,{rate:.8})};$("go").onclick=function(){setMode("quiz")}}
 /* ---------- quiz ---------- */
-var N=10,Q,qi,sc,tries,locked,res;
-function opts(a){var o=[a],g=0,d;while(o.length<4&&g++<80){d=a+(R(2)?1:-1)*(R(2)?(1+R(3)):cur&&!mixed?cur:(2+R(8)));if(d>0&&o.indexOf(d)<0)o.push(d)}return sh(o)}
-function build(){var r=[],used={},x,y,g;while(r.length<N){g=0;do{x=mixed?TB[R(9)]:cur;y=1+R(10);g++}while(used[x+"x"+y]&&g<50);used[x+"x"+y]=1;r.push({a:x,b:y,ans:x*y,o:opts(x*y)})}return r}
+var N=(function(){try{var v=+localStorage.getItem("kc_qn")||10;return [10,15,20,30].indexOf(v)>-1?v:10}catch(e){return 10}})(),Q,qi,sc,tries,locked,res;
+function qnBar(){return '<div class="qn" role="group" aria-label="How many questions"><span>Questions:</span>'+[10,15,20,30].map(function(v){return '<button type="button" data-qn="'+v+'" aria-pressed="'+(v===N)+'">'+v+'</button>'}).join("")+'</div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qn button");if(!b)return;N=+b.dataset.qn;try{localStorage.setItem("kc_qn",String(N))}catch(x){}Array.prototype.forEach.call(document.querySelectorAll(".qn button"),function(x){x.setAttribute("aria-pressed",+x.dataset.qn===N)})});
+/* v3.13: 10 questions = plain table facts. More than 10 adds: 4 x 3 (turned round), 3 x ? = 12 (missing number) and 12 / 3 (division). */
+function opts(a,t){var o=[a],g=0,d;while(o.length<4&&g++<80){d=a+(R(2)?1:-1)*(R(2)?(1+R(3)):(t&&R(2)?t:(2+R(8))));if(d>0&&o.indexOf(d)<0)o.push(d)}return sh(o)}
+function mk(x){var t=x.t,m=x.m,p=t*m;
+ if(x.type==="m")return{txt:t+' <em>×</em> '+m+' = ?',sp:say(t,m),ans:p,o:opts(p,t)};
+ if(x.type==="r")return{txt:m+' <em>×</em> '+t+' = ?',sp:say(m,t),ans:p,o:opts(p,t)};
+ if(x.type==="f")return{txt:t+' <em>×</em> ? = '+p,sp:t+" times what equals "+p,ans:m,o:opts(m,1)};
+ return{txt:p+' <em>÷</em> '+t+' = ?',sp:p+" divided by "+t+" equals",ans:m,o:opts(m,1)}}
+function build(){var P={m:[],o:[]},tabs=mixed?TB:[cur],seen={},out=[];
+ tabs.forEach(function(t){for(var m=1;m<=10;m++){P.m.push({t:t,m:m,type:"m"});if(m!==t)P.o.push({t:t,m:m,type:"r"});P.o.push({t:t,m:m,type:"f"});P.o.push({t:t,m:m,type:"d"})}});
+ function take(list,max){list.forEach(function(x){if(out.length>=max)return;var q=mk(x);if(seen[q.txt])return;seen[q.txt]=1;out.push(q)})}
+ var np=N<=10?N:Math.max(10,Math.round(N*.6));
+ take(sh(P.m),Math.min(np,P.m.length));take(sh(P.o),N);take(sh(P.m),N);
+ return sh(out)}
 function quiz(){Q=build();qi=0;sc=0;res=[];ask()}
 function dots(){var h="";for(var i=0;i<N;i++)h+='<i class="'+(res[i]||(i===qi?"now":""))+'"></i>';return h}
 function ask(){if(qi>=N)return end();var q=Q[qi];tries=0;locked=false;
  $("vw").innerHTML='<div class="qz"><div class="qtop"><span>Question '+(qi+1)+' / '+N+'</span><div class="dots">'+dots()+'</div><span>⭐ '+sc+'</span></div>'+
- '<div class="stage">'+KCFX.perch()+'<div class="qbub"><div class="q">'+q.a+' <em>×</em> '+q.b+' = ?</div><button class="say" id="rp">🔊 Read again</button></div></div>'+
+ '<div class="stage">'+KCFX.perch()+'<div class="qbub"><div class="q">'+q.txt+'</div><button class="say" id="rp">🔊 Read again</button></div></div>'+
  '<div class="ops">'+q.o.map(function(o){return '<button data-v="'+o+'">'+o+'</button>'}).join("")+'</div><div id="fb"></div></div>';
- function rq(){speak((R(2)?"Guess! ":"Pehchano! ")+say(q.a,q.b)+"?")}$("rp").onclick=rq;setTimeout(rq,350);
+ function rq(){speak((R(2)?"Guess! ":"Pehchano! ")+q.sp+"?")}$("rp").onclick=rq;setTimeout(rq,350);
  document.querySelector(".ops").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled||locked)return;pick(b,q)}}
 function bump(c){var e=$("ch");if(!e)return;e.className="chin";void e.offsetWidth;e.className="chin "+c}
 function pick(b,q){var ok=+b.dataset.v===q.ans;
  if(ok){locked=true;b.classList.add("ok");Array.prototype.forEach.call(document.querySelectorAll(".ops button"),function(x){x.disabled=true});$("fb").textContent=KCFX.good(false)+" 🎉";if(!tries){sc++;res[qi]="ok"}else res[qi]="no";setTimeout(function(){qi++;ask()},2000);return}
  tries++;b.classList.add("no");b.disabled=true;var bt=KCFX.bad(false);
- if(tries>=2){locked=true;Array.prototype.forEach.call(document.querySelectorAll(".ops button"),function(x){x.disabled=true;if(+x.dataset.v===q.ans)x.classList.add("ok")});res[qi]="no";$("fb").textContent="The answer is "+q.ans;setTimeout(function(){speak(say(q.a,q.b)+" "+q.ans)},1100);setTimeout(function(){qi++;ask()},3200)}
+ if(tries>=2){locked=true;Array.prototype.forEach.call(document.querySelectorAll(".ops button"),function(x){x.disabled=true;if(+x.dataset.v===q.ans)x.classList.add("ok")});res[qi]="no";$("fb").textContent="The answer is "+q.ans;setTimeout(function(){speak(q.sp+" "+q.ans)},1100);setTimeout(function(){qi++;ask()},3200)}
  else $("fb").textContent=bt+" 💪"}
 function end(){var s=sc>=N?3:sc>=N-2?2:sc>=N/2?1:0;try{var k=JSON.parse(localStorage.getItem("kc_lessons")||"{}");if(s>(k["c2-tables"]||0)){k["c2-tables"]=s;localStorage.setItem("kc_lessons",JSON.stringify(k))}localStorage.setItem("kcStars",(+localStorage.getItem("kcStars")||0)+sc)}catch(e){}
  var st="";for(var i=1;i<=3;i++)st+='<span style="color:'+(i<=s?"#f59e0b":"#d9d4ea")+'">★</span>';
- $("vw").innerHTML='<div class="end"><img src="assets/kids/'+(s>1?"kids-play":"class1-child")+'.webp" alt=""><h2>You scored '+sc+' out of '+N+'</h2><div class="st">'+st+'</div><p>'+(s===3?"Perfect! Amazing work!":s?"Well done! Try again for more stars.":"Keep practising. Learn the table once more.")+'</p><div class="nv"><button class="btn y" id="ag">▶ Play again</button><button class="btn" id="bl">📖 Learn the table</button></div></div>';
+ $("vw").innerHTML='<div class="end"><img src="assets/kids/'+(s>1?"kids-play":"class1-child")+'.webp" alt=""><h2>You scored '+sc+' out of '+N+'</h2><div class="st">'+st+'</div><p>'+(s===3?"Perfect! Amazing work!":s?"Well done! Try again for more stars.":"Keep practising. Learn the table once more.")+'</p>'+qnBar()+'<div class="nv"><button class="btn y" id="ag">▶ Play again</button><button class="btn" id="bl">📖 Learn the table</button></div></div>';
  if(s){tone([523,659,784,1047],.13);confetti();setTimeout(function(){speak(s===3?"Shabash! Perfect score!":"Well done!",{pitch:1.8,rate:1})},700)}
  $("ag").onclick=quiz;$("bl").onclick=function(){setMode("learn")}}
 side();var h=location.hash.match(/t(\d+)/);if(h&&TB.indexOf(+h[1])>-1){cur=+h[1];side()}

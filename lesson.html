@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html"><link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="assets/img/logo.webp" type="image/webp">
 <meta property="og:title" content="Lesson – Kids Corner"><meta property="og:description" content="A short Kids Corner lesson with flip cards, read-aloud and a quiz."><meta property="og:image" content="https://csc-vle-tools-desk.github.io/Kids-Corner/og-image.png"><meta property="og:url" content="https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"><style>.fc .em img{height:110px;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}</style><script src="assets/js/shell.js"></script>
+<link rel="stylesheet" href="assets/css/style.css"><style>.fc .em img{height:110px;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}.qn{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:16px 0 4px;font-weight:800}.qn span{margin-right:2px}.qn button{font:inherit;font-weight:800;border:3px solid var(--line,#e6e0f5);background:var(--card,#fff);color:var(--ink,#1d1340);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:0 4px 0 var(--line,#e6e0f5);transition:transform .16s cubic-bezier(.3,1.5,.5,1)}.qn button:hover{transform:translateY(-3px)}.qn button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line,#e6e0f5)}.qn button[aria-pressed=true]{background:#7c4dff;border-color:#7c4dff;color:#fff;box-shadow:0 4px 0 #4c1d95}</style><script src="assets/js/shell.js"></script>
 <link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/kc3d.css">
 <script src="assets/js/kc3d.js" defer></script>
@@ -17,7 +17,11 @@
 <main class="pg"><div class="lv"><a class="back" href="index.html#browse">← All lessons</a>
 <div class="panel" id="app"><h1>Loading…</h1></div>
 <noscript><div class="panel">Kids Corner needs JavaScript. Please turn it on in your browser.</div></noscript></div>
+<<<<<<< HEAD
 <script src="assets/js/data.js"></script><script src="assets/js/kcvoice.js"></script><script src="assets/js/quizfx.js"></script><script src="assets/js/classroom.js"></script>
+=======
+<script src="assets/js/data.js"></script><script src="assets/js/kcquiz.js"></script><script src="assets/js/kcvoice.js"></script><script src="assets/js/quizfx.js"></script><script src="assets/js/classroom.js"></script>
+>>>>>>> 19e88e8 (Kids Corner v3.13 questions)
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},app=$("app");
@@ -30,21 +34,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function store(k,v){try{var s=JSON.parse(localStorage.getItem("kc_lessons")||"{}");if(v===undefined)return s[k]||0;if(v>(s[k]||0)){s[k]=v;localStorage.setItem("kc_lessons",JSON.stringify(s))}}catch(e){return 0}}
 function opts(ans,pool){var o=[ans];shuf(pool).forEach(function(x){if(o.length<4&&o.indexOf(x)<0)o.push(x)});return o}
 function numOpts(ans){var o=[ans],g=0;while(o.length<4&&g++<60){var d=ans+(rnd(9)-4)*(ans>30?2:1);if(d>=0&&o.indexOf(d)<0)o.push(d)}return o}
-function makeQs(){
- var Q=[],c=L.cards,N=6;
- if(L.q){L.q.forEach(function(q){Q.push({q:q[0],o:q[1],a:q[2]})});return shuf(Q).slice(0,N)}
- for(var i=0;i<N;i++){
-  var q,a,o;
-  if(L.gen==="add"){var x=rnd(9)+1,y=rnd(10-x)+1;a=x+y;q=x+" + "+y+" = ?";o=numOpts(a)}
-  else if(L.gen==="sub"){var x=rnd(9)+2,y=rnd(x)+0;a=x-y;q=x+" − "+y+" = ?";o=numOpts(a)}
-  else if(L.gen==="tab"){var t=L.tab[rnd(L.tab.length)],m=rnd(10)+1;a=t*m;q=t+" × "+m+" = ?";o=numOpts(a)}
-  else if(L.gen==="muldiv"){if(rnd(2)){var x=rnd(9)+2,y=rnd(9)+2;a=x*y;q=x+" × "+y+" = ?"}else{var x=rnd(9)+2,y=rnd(9)+2;a=x;q=(x*y)+" ÷ "+y+" = ?"}o=numOpts(a)}
-  else if(L.gen==="add3"){var x=(rnd(8)+1)*100+rnd(10)*10,y=(rnd(8)+1)*100+rnd(10)*10;a=x+y;q=x+" + "+y+" = ?";o=[a,a+10,a-10,a+100].filter(function(v,k,r){return r.indexOf(v)===k})}
-  else{var k=c[rnd(c.length)];q=(L.qt||"{b}").replace("{b}",k[0]);a=k[1];o=opts(a,c.map(function(z){return z[1]}))}
-  Q.push({q:q,o:shuf(o).map(String),a:String(a)});
- }
- return Q;
-}
+/* v3.13: every lesson has 20+ different questions; a quiz asks 10, 15, 20 or 30 of them, never the same one twice */
+function qn(){return KCQuiz.pick(L,KCQuiz.saved())}
+function makeQs(){return KCQuiz.build(L,qn())}
+function qnBar(){var s=KCQuiz.sizes(L),n=qn();return '<div class="qn" role="group" aria-label="How many questions"><span>Questions:</span>'+s.map(function(v){return '<button type="button" data-qn="'+v+'" aria-pressed="'+(v===n)+'">'+v+'</button>'}).join("")+'</div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qn button");if(!b)return;KCQuiz.save(+b.dataset.qn);Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)})});
 // Hindi/English language of reading
 var lg=L&&L.lg||"en-IN";
 function stars(n){var r="";for(var i=1;i<=3;i++)r+='<span style="color:'+(i<=n?'#f59e0b':'#d9d4ea')+'">★</span>';return r}
@@ -58,7 +52,11 @@ function lesson(){
     '<div><div class="sm">'+esc(k[0])+'</div><div class="big" style="font-size:clamp(1.8rem,6vw,3rem)">'+esc(k[1])+'</div>'+((KCFX.pic(k[1],c)||k[2])?'<div class="em">'+(KCFX.pic(k[1],c)||k[2])+'</div>':'')+'</div>':
     '<div><div class="big">'+esc(k[0])+'</div>'+(k[2]&&!/^\d|^[A-Za-z]$/.test(k[0])?'':'')+'<div class="sm">Tap to see more</div></div>')+'</div>'+
   '<div class="nv"><button class="btn" id="pv"'+(i?'':' disabled')+'>◀ Back</button><button class="btn" id="rd">🔊 Read aloud</button><button class="btn" id="nx"'+(i<c.length-1?'':' disabled')+'>Next ▶</button></div>'+
+<<<<<<< HEAD
   '<p style="text-align:center;margin-top:18px"><button class="btn y" id="pl">🎮 Play the quiz</button> <button class="btn" id="kc" style="background:#1f4d3a;color:#fff">🏫 Join the class</button></p>';
+=======
+  qnBar()+'<p style="text-align:center;margin-top:8px"><button class="btn y" id="pl">🎮 Play the quiz</button> <button class="btn" id="kc" style="background:#1f4d3a;color:#fff">🏫 Join the class</button></p>';
+>>>>>>> 19e88e8 (Kids Corner v3.13 questions)
   $("fc").onclick=function(){if(pair){say(k[0]+". "+k[1],lg);var pr=document.querySelector(".pairc");if(pr){pr.classList.remove("hop");void pr.offsetWidth;pr.classList.add("hop")}return}flip=!flip;show();if(flip)say(k[0]+". "+k[1],lg)};
   $("fc").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fc").click()}};
   $("pv").onclick=function(){i--;flip=false;show()};$("nx").onclick=function(){i++;flip=false;show()};
@@ -86,7 +84,7 @@ function quiz(){
  }
  function done(){
   var s=sc>=Q.length-0?3:sc>=Q.length-2?2:sc>=Q.length/2?1:0;store(L.id,s);
-  app.innerHTML='<div style="text-align:center"><div style="font-size:3rem">'+(s?'🏆':'💪')+'</div><h1>You scored '+sc+' out of '+Q.length+'</h1><div style="font-size:3rem">'+stars(s)+'</div><p>'+(s===3?'Perfect! Amazing work!':s?'Well done! Try again for more stars.':'Keep practising. Read the lesson again and try once more.')+'</p><div class="nv"><button class="btn y" id="ag">Play again</button><button class="btn" id="bl">Back to lesson</button><a class="btn" href="index.html#browse">All lessons</a></div></div>';
+  app.innerHTML='<div style="text-align:center"><div style="font-size:3rem">'+(s?'🏆':'💪')+'</div><h1>You scored '+sc+' out of '+Q.length+'</h1><div style="font-size:3rem">'+stars(s)+'</div><p>'+(s===3?'Perfect! Amazing work!':s?'Well done! Try again for more stars.':'Keep practising. Read the lesson again and try once more.')+'</p>'+qnBar()+'<div class="nv"><button class="btn y" id="ag">Play again</button><button class="btn" id="bl">Back to lesson</button><a class="btn" href="index.html#browse">All lessons</a></div></div>';
   if(s){KCFX.tone([523,659,784,1047],.13);KCFX.confetti();setTimeout(function(){KCFX.speak(hi?"शाबाश!":(s===3?"Shabash! Perfect score!":"Well done!"),{lang:hi?"hi":"en",pitch:hi?null:1.8,rate:1.02})},600)}
   $("ag").onclick=quiz;$("bl").onclick=lesson;
  }

@@ -15,6 +15,7 @@ Free games and easy lessons for KG to Class 5. A static website for GitHub Pages
 
 ## Folders
 - `assets/css`, `assets/js`: styles and scripts. Lessons and quizzes live in `assets/js/data.js`. Picture-game cards live in `assets/js/picgames.js`.
+- `assets/js/kcquiz.js`: the quiz maker (10, 15, 20 or 30 questions, never the same one twice).
 - `assets/kids`: all game pictures (PNG). `assets/img`: logo and hero photo.
 
 ## Publish on GitHub Pages
@@ -24,3 +25,9 @@ Free games and easy lessons for KG to Class 5. A static website for GitHub Pages
 
 ## Add a lesson
 Add one object to `LESSONS` in `assets/js/data.js` (and its picture name to `LPIC`). It then appears on the home page by itself.
+
+## Add questions to a lesson
+Keep every lesson at 20 or more different questions. Three ways, in `assets/js/data.js`:
+1. Cards: each card `[front, answer, emoji]` makes a question with `qt` (card to answer) and, if the lesson has `rt`, the other way round too.
+2. Written questions: add `["Question?", ["right", "wrong", "wrong", "wrong"], 0]` to the lesson's `q` list (the last number is the place of the right answer in the list).
+3. Sums: set `gen` (`add`, `sub`, `muldiv`, `add3`) and the quiz makes new sums by itself.
