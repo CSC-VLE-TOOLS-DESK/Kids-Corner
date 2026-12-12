@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 ## v3.13 - 10 or more questions in every lesson, phonics and table
 - Every lesson quiz now asks at least 10 questions (before it was 6). A new chooser on the lesson page and on the score page lets the child pick 10, 15, 20 or 30 (30 where the lesson has that many). The choice is remembered. A quiz never asks the same question twice.
 - Every lesson has a bank of 22 or more different questions: from the cards both ways (Apple starts with which letter? and Which word goes with A?), new written questions, and for the maths lessons a sum maker (Add, Subtract, Multiply and Divide, Big Numbers). A to Z Phonics has 67 questions (letter to word, word to letter, vowels, before and after). Hindi swar and vyanjan, Colours, Shapes, Numbers, Fruits, Animals, Opposites, Days, Body, Plants, Homes, Health, Grammar (Class 2 and 4), Solar System, Fractions, India and Symbols all have 22 to 38.
@@ -8,7 +6,6 @@
 - Class mode: every lesson now has at least 12 boards. Short lessons get a revision round, the maths lessons make new sums. Phonics keeps all 26 letters.
 - Files: new assets/js/kcquiz.js (the quiz maker). Changed: assets/js/data.js (extra questions at the end), classroom.js, items.js, tables.js, lesson.html, tables-quiz.html, tables.html.
 
->>>>>>> 19e88e8 (Kids Corner v3.13 questions)
 ## v3.12 - Phonics side by side, one lady voice
 - A to Z Phonics (Class and flash cards): the big letter is on the left, the big picture and the word are on the right (Apple with a yellow A). Same for the Hindi letters.
 - A lady (female) voice reads Tables, Tables Quiz, Lessons and the Class. If the computer has only a male voice the pitch is raised so it sounds like a lady teacher.
