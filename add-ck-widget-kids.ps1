@@ -3,9 +3,10 @@
 #   powershell -ExecutionPolicy Bypass -File .\add-ck-widget-kids.ps1
 # Safe to run again: pages that already have the script are skipped.
 $tag  = '<script src="https://csc-vle-tools-desk.github.io/SevaSphere/assets/js/ck-widget.js?v=421" defer></script>'
+$skip = @('test-checklist.html', 'upload-check.html')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $added = 0; $had = 0; $nobody = 0
-Get-ChildItem -Path . -Filter *.html -File -Recurse | Where-Object { $_.FullName -notmatch '\\(\.git|node_modules)\\' -and $_.Name -notlike 'google*' } | ForEach-Object {
+Get-ChildItem -Path . -Filter *.html -File -Recurse | Where-Object { $_.FullName -notmatch '\\(\.git|node_modules)\\' -and $_.Name -notlike 'google*' -and $skip -notcontains $_.Name } | ForEach-Object {
     $t = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
     if ($t.Contains('ck-widget.js')) { $had++; return }
     $i = $t.LastIndexOf('</body>', [System.StringComparison]::OrdinalIgnoreCase)
