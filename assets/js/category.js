@@ -5,7 +5,7 @@ function $(i){return document.getElementById(i)}
 function btn(x){var on=x.id===id;return '<button class="cls" style="--c:'+x.c+'" data-c="'+x.id+'" aria-pressed="'+on+'"><span class="bd'+(x.img?' kid':'')+'">'+(x.img?'<img src="assets/kids/'+x.img+'" alt="">':x.e)+'</span><span>'+x.n+'<small>'+x.d+'</small></span><b>›</b></button>'}
 $("cl").innerHTML=CATS.filter(function(x){return x.type==="class"}).map(btn).join("");
 $("cr").innerHTML=CATS.filter(function(x){return x.type!=="class"}).map(btn).join("");
-document.title=c.n+" – Kids Corner";$("cm").style.setProperty("--c",c.c);
+document.title=c.n+" – Kids Corner";window.KCSEO&&KCSEO.apply("cat",c.id);$("cm").style.setProperty("--c",c.c);
 function draw(){
  var all=catItems(id,sub),list=all.filter(function(i){return tab==="all"||i.k===tab});
  $("ct").innerHTML='<span class="ci">'+(c.img?'<img src="assets/kids/'+c.img+'" alt="">':c.e)+'</span>'+c.n+(sub?' · '+SC[sub].n:'');

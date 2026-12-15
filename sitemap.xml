@@ -1,11 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/</loc><lastmod>2026-11-25</lastmod><priority>1.0</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/games.html</loc><lastmod>2026-11-25</lastmod><priority>0.9</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/about.html</loc><lastmod>2026-11-25</lastmod><priority>0.4</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/contact.html</loc><lastmod>2026-11-25</lastmod><priority>0.4</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/disclaimer.html</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/games.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/about.html</loc><lastmod>2026-12-15</lastmod><priority>0.4</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/contact.html</loc><lastmod>2026-12-15</lastmod><priority>0.4</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/disclaimer.html</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority></url>
 <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/tables-quiz.html</loc></url>
 <url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/story-chat.html</loc></url>
-<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html</loc></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=kg-abc</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=kg-hindi</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=kg-colours</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=kg-shapes</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=kg-numbers</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=ukg-numbers</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=ukg-fruits</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=ukg-animals</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=ukg-opposites</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c1-add</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c1-sub</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c1-days</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c1-body</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c1-hindi</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c2-tables</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c2-grammar</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c2-plants</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c3-mul</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c3-homes</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c3-health</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c4-grammar</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c4-solar</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c4-add3</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c5-fractions</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c5-india</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/lesson.html?id=c5-symbols</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=kg</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=ukg</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=c1</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=c2</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=c3</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=c4</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=c5</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=math</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=eng</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=hindi</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=evs</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=gk</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=art</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=picgames</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=classroom</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=quiz</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=lessons</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=tables</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://csc-vle-tools-desk.github.io/Kids-Corner/category.html?c=stories</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
 </urlset>
